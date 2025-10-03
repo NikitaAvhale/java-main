@@ -1,0 +1,153 @@
+#Q1
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+
+public class PerfectNumberSimple {
+    public static void main(String[] args) throws Exception {
+        // Create BufferedReader to read input from user
+        BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
+
+        // Accept number from user
+        System.out.print("Enter a number: ");
+        int num = Integer.parseInt(reader.readLine());
+
+        int sum = 0;
+
+        // Calculate sum of proper divisors
+        for (int i = 1; i < num; i++) {
+            if (num % i == 0) {
+                sum += i;
+            }
+        }
+
+        // Check if number is perfect
+        if (sum == num) {
+            System.out.println(num + " is a Perfect Number.");
+        } else {
+            System.out.println(num + " is NOT a Perfect Number.");
+        }
+    }
+}
+
+#Q2
+package Assingnment2;
+
+      class Point {
+
+			protected int x, y;
+
+		   
+		    public Point() {
+		        this.x = 0;
+		        this.y = 0;
+		    }
+
+		   
+		    public Point(int x, int y) {
+		        this.x = x;
+		        this.y = y;
+		    }
+
+		   
+		    public void display() {
+		        System.out.println("Point Coordinates: (x=" + x + ", y=" + y + ")");
+		    }
+		}
+
+		
+		class ColorPoint extends Point {
+		    private String color;
+
+		    
+		    public ColorPoint() {
+		        super();
+		        this.color = "Black";
+		    }
+
+		    
+		    public ColorPoint(int x, int y, String color) {
+		        super(x, y);
+		        this.color = color;
+		    }
+
+		    
+		    @Override
+		    public void display() {
+		        System.out.println("ColorPoint Coordinates: (x=" + x + ", y=" + y + "), Color: " + color);
+		    }
+		}
+
+		
+		class Point3D extends Point {
+		    private int z;
+
+		    
+		    public Point3D() {
+		        super();
+		        this.z = 0;
+		    }
+
+		    
+		    public Point3D(int x, int y, int z) {
+		        super(x, y);
+		        this.z = z;
+		    }
+
+		  
+		    @Override
+		    public void display() {
+		        System.out.println("Point3D Coordinates: (x=" + x + ", y=" + y + ", z=" + z + ")");
+		    }
+		}
+
+		
+		public class A2SAQ1 {
+		    public static void main(String[] args) {
+		        Point p = new Point(2, 3);
+		        ColorPoint cp = new ColorPoint(5, 6, "Red");
+		        Point3D p3d = new Point3D(1, 4, 7);
+
+		        p.display();
+		        cp.display();
+		        p3d.display();
+		    }
+		}
+
+#Q3
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+
+public class FileStats {
+    public static void main(String[] args) {
+        // Replace with your file path or accept via command-line
+        String filePath = "sample.txt";
+
+        int charCount = 0;
+        int wordCount = 0;
+        int lineCount = 0;
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
+            String line;
+
+            while ((line = reader.readLine()) != null) {
+                lineCount++; // count line
+                charCount += line.length(); // count characters
+                String[] words = line.trim().split("\\s+"); // split by whitespace
+                if (!line.trim().isEmpty()) {
+                    wordCount += words.length;
+                }
+            }
+
+            // Display results
+            System.out.println("File: " + filePath);
+            System.out.println("Lines: " + lineCount);
+            System.out.println("Words: " + wordCount);
+            System.out.println("Characters: " + charCount);
+
+        } catch (IOException e) {
+            System.out.println("Error reading file: " + e.getMessage());
+        }
+    }
+}
+

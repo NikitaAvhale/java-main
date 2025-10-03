@@ -1,0 +1,93 @@
+
+  #Q1
+class MyDate {
+    int dd, mm, yy;
+
+    // Parameterized constructor
+    MyDate(int dd, int mm, int yy) {
+        this.dd = dd;
+        this.mm = mm;
+        this.yy = yy;
+    }
+
+    // Method to display date
+    void displayDate() {
+        System.out.printf("Date: %02d-%02d-%02d\n", this.dd, this.mm, this.yy);
+    }
+}
+
+// Main class
+public class Main {
+    public static void main(String[] args) {
+        // Create object of MyDate
+        MyDate date = new MyDate(25, 9, 25);
+
+        // Display the date
+        date.displayDate();
+    }
+}
+
+#Q2
+
+// Abstract class Shape
+abstract class Shape {
+    abstract double area();
+    abstract double volume();
+}
+
+// Sphere class extending Shape
+class Sphere extends Shape {
+    double radius;
+
+    // Constructor
+    Sphere(double radius) {
+        this.radius = radius;
+    }
+
+    // Override area method (Surface Area = 4πr²)
+    double area() {
+        return 4 * Math.PI * radius * radius;
+    }
+
+    // Override volume method (Volume = 4/3 πr³)
+    double volume() {
+        return (4.0 / 3.0) * Math.PI * radius * radius * radius;
+    }
+}
+
+// Main class
+public class Main {
+    public static void main(String[] args) {
+        // Create Sphere object with radius 5
+        Sphere s = new Sphere(5);
+
+        // Display area and volume
+        System.out.println("Surface Area: " + s.area());
+        System.out.println("Volume: " + s.volume());
+    }
+}
+
+#Q3
+import java.io.*;
+import java.util.Scanner;
+
+public class CustomerDataWriter {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        try {
+            // Create DataOutputStream to write to file
+            DataOutputStream dos = new DataOutputStream(new FileOutputStream("customers.dat"));
+
+            System.out.print("Enter number of customers: ");
+            int n = sc.nextInt();
+            sc.nextLine(); // consume newline
+
+            for (int i = 1; i <= n; i++) {
+                System.out.println("Enter details for Customer " + i + ":");
+
+                System.out.print("Customer ID: ");
+                int cid = sc.nextInt();
+                sc.nextLine
+
+     

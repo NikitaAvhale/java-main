@@ -1,0 +1,131 @@
+#Q1
+
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class SimpleArrayList {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        ArrayList<Integer> list = new ArrayList<>();
+
+        System.out.print("Enter how many numbers you want to enter: ");
+        int n = sc.nextInt();
+
+        // Input n numbers
+        for (int i = 0; i < n; i++) {
+            System.out.print("Enter number: ");
+            int num = sc.nextInt();
+            list.add(num);
+        }
+
+        // Display elements
+        System.out.println("Elements in the ArrayList:");
+        for (int num : list) {
+            System.out.println(num);
+        }
+
+        sc.close();
+    }
+}
+
+#Q2
+class MyNumber {
+    private int number;
+
+    // Default constructor initializing to 0
+    public MyNumber() {
+        this.number = 0;
+    }
+
+    // Constructor to initialize with a value
+    public MyNumber(int number) {
+        this.number = number;
+    }
+
+    // Check if number is negative
+    public boolean isNegative() {
+        return number < 0;
+    }
+
+    // Check if number is positive
+    public boolean isPositive() {
+        return number > 0;
+    }
+
+    // Check if number is odd
+    public boolean isOdd() {
+        return number % 2 != 0;
+    }
+
+    // Check if number is even
+    public boolean isEven() {
+        return number % 2 == 0;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        int value = 0;
+
+        // Check if command line argument is passed
+        if (args.length > 0) {
+            try {
+                value = Integer.parseInt(args[0]);
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input! Using default value 0.");
+            }
+        } else {
+            System.out.println("No command line argument found! Using default value 0.");
+        }
+
+        // Create MyNumber object using constructor with value
+        MyNumber myNumber = new MyNumber(value);
+
+        // Perform operations and print results
+        System.out.println("Number: " + value);
+        System.out.println("Is Negative? " + myNumber.isNegative());
+        System.out.println("Is Positive? " + myNumber.isPositive());
+        System.out.println("Is Odd? " + myNumber.isOdd());
+        System.out.println("Is Even? " + myNumber.isEven());
+    }
+}
+
+#Q3
+
+import java.util.Scanner;
+
+// User-defined exception for invalid name
+class InvalidNameException extends Exception {
+    public InvalidNameException(String message) {
+        super(message);
+    }
+}
+
+public class DoctorNameValidator {
+
+    // Method to validate doctor name
+    public static void validateName(String name) throws InvalidNameException {
+        // Regex: only letters (upper/lower case) and spaces allowed
+        if (!name.matches("[a-zA-Z\\s]+")) {
+            throw new InvalidNameException("Name is Invalid");
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Enter Doctor's Name: ");
+        String name = scanner.nextLine();
+
+        try {
+            validateName(name);
+            System.out.println("Valid Doctor Name: " + name);
+        } catch (InvalidNameException e) {
+            System.out.println("Exception: " + e.getMessage());
+        }
+
+        scanner.close();
+    }
+}
+
+

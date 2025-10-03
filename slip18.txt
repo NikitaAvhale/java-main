@@ -1,0 +1,132 @@
+#Q1
+import java.util.Scanner;
+
+public class que18 {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Enter a positive integer: ");
+        if (scanner.hasNextInt()) {
+            int number = scanner.nextInt();
+
+            if (number <= 0) {
+                System.out.println("Please enter a positive integer.");
+            } else {
+                System.out.println("Factors of " + number + " are:");
+                for (int i = 1; i <= number; i++) {
+                    if (number % i == 0) {
+                        System.out.println(i);
+                    }
+                }
+            }
+        } else {
+            System.out.println("Invalid input. Please enter a valid integer.");
+        }
+
+        scanner.close();
+    }
+}
+#Q2
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+
+public class ReadFileToUpper {
+    public static void main(String[] args) {
+        String fileName = "abc.txt";
+
+        try (BufferedReader br = new BufferedReader(new FileReader(fileName))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                System.out.println(line.toUpperCase());
+            }
+        } catch (IOException e) {
+            System.out.println("Error reading file: " + e.getMessage());
+        }
+    }
+}
+
+
+#Q3
+
+import javax.swing.*;
+import java.awt.*;
+
+public class UserRegisterForm {
+    public static void main(String[] args) {
+        // Create frame
+        JFrame frame = new JFrame("New User Register");
+        frame.setSize(500, 300);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setLocationRelativeTo(null);
+
+        // Create panel with grid layout (3 rows, 2 columns for form)
+        JPanel panel = new JPanel(new GridBagLayout());
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(10, 10, 10, 10);  // padding
+
+        JLabel title = new JLabel("New User Register");
+        title.setFont(new Font("Arial", Font.BOLD, 18));
+        gbc.gridx = 0;
+        gbc.gridy = 0;
+        gbc.gridwidth = 2;
+        gbc.anchor = GridBagConstraints.CENTER;
+        panel.add(title, gbc);
+
+        gbc.gridwidth = 1;
+        gbc.anchor = GridBagConstraints.WEST;
+
+        // First Name
+        gbc.gridx = 0; gbc.gridy = 1;
+        panel.add(new JLabel("First name"), gbc);
+        gbc.gridx = 1;
+        JTextField firstName = new JTextField(12);
+        panel.add(firstName, gbc);
+
+        // Username
+        gbc.gridx = 2;
+        panel.add(new JLabel("Username"), gbc);
+        gbc.gridx = 3;
+        JTextField username = new JTextField(12);
+        panel.add(username, gbc);
+
+        // Last Name
+        gbc.gridx = 0; gbc.gridy = 2;
+        panel.add(new JLabel("Last name"), gbc);
+        gbc.gridx = 1;
+        JTextField lastName = new JTextField(12);
+        panel.add(lastName, gbc);
+
+        // Password
+        gbc.gridx = 2;
+        panel.add(new JLabel("Password"), gbc);
+        gbc.gridx = 3;
+        JPasswordField password = new JPasswordField(12);
+        panel.add(password, gbc);
+
+        // Email
+        gbc.gridx = 0; gbc.gridy = 3;
+        panel.add(new JLabel("Email address"), gbc);
+        gbc.gridx = 1;
+        JTextField email = new JTextField(12);
+        panel.add(email, gbc);
+
+        // Mobile Number
+        gbc.gridx = 2;
+        panel.add(new JLabel("Mobile number"), gbc);
+        gbc.gridx = 3;
+        JTextField mobile = new JTextField(12);
+        panel.add(mobile, gbc);
+
+        // Register Button
+        gbc.gridx = 0; gbc.gridy = 4;
+        gbc.gridwidth = 4;
+        gbc.anchor = GridBagConstraints.CENTER;
+        JButton registerBtn = new JButton("Register");
+        panel.add(registerBtn, gbc);
+
+        // Add panel to frame
+        frame.add(panel);
+        frame.setVisible(true);
+    }
+}

@@ -1,0 +1,180 @@
+#Q1
+import java.util.Scanner;
+
+public class quee8 {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);  // Correct placement
+
+        System.out.print("Enter a number: ");
+        int number = scanner.nextInt();
+        int reversed = 0;
+
+        while (number != 0) {
+            int digit = number % 10;
+            reversed = reversed * 10 + digit;
+            number /= 10;
+        }
+
+        System.out.println("Reversed number: " + reversed);
+        scanner.close();
+    }
+}
+  #Q2
+
+import java.util.Scanner;
+
+// User-defined exception class
+class InvalidDateException extends Exception {
+    public InvalidDateException(String message) {
+        super(message);
+    }
+}
+
+class MyDate {
+    private int day, month, year;
+
+    // Method to accept date and validate
+    public void accept(int day, int month, int year) throws InvalidDateException {
+        if (month < 1 || month > 12) {
+            throw new InvalidDateException("Invalid month: " + month);
+        }
+
+        if (year < 1) {
+            throw new InvalidDateException("Invalid year: " + year);
+        }
+
+        int maxDays = getMaxDaysInMonth(month, year);
+        if (day < 1 || day > maxDays) {
+            throw new InvalidDateException("Invalid day: " + day + " for month: " + month);
+        }
+
+        this.day = day;
+        this.month = month;
+        this.year = year;
+    }
+
+    // Helper method to get max days in a month (considering leap years)
+    private int getMaxDaysInMonth(int month, int year) {
+        switch (month) {
+            case 1: case 3: case 5: case 7: case 8: case 10: case 12:
+                return 31;
+            case 4: case 6: case 9: case 11:
+                return 30;
+            case 2:
+                if (isLeapYear(year)) {
+                    return 29;
+                } else {
+                    return 28;
+                }
+            default:
+                return 0; // This case will be handled earlier
+        }
+    }
+
+    // Check if year is leap year
+    private boolean isLeapYear(int year) {
+        return (year % 400 == 0) || (year % 4 == 0 && year % 100 != 0);
+    }
+
+    // Method to display date
+    public void display() {
+        System.out.printf("%02d/%02d/%04d\n", day, month, year);
+    }
+}
+
+public class DateTest {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        MyDate date = new MyDate();
+
+        try {
+            System.out.print("Enter date (dd mm yyyy): ");
+            int day = sc.nextInt();
+            int month = sc.nextInt();
+            int year = sc.nextInt();
+
+            date.accept(day, month, year); // Validate and set date
+            System.out.print("Valid date entered: ");
+            date.display();
+
+        } catch (InvalidDateException e) {
+            System.out.println("InvalidDateException: " + e.getMessage());
+        } finally {
+            sc.close();
+        }
+    }
+}
+
+#Q3
+#postgres SQL
+
+CREATE TABLE Person (
+    PID INT PRIMARY KEY,
+    name VARCHAR(100),
+    gender CHAR(1),
+    birth_year INT
+);
+
+
+import java.sql.*;
+
+public class PersonMetaDataDemo {
+    public static void main(String[] args) {
+        // JDBC connection details
+        String url = "jdbc:postgresql://localhost:5432/your_database_name";
+        String user = "your_username";
+        String password = "your_password";
+
+        try {
+            // Load the PostgreSQL JDBC driver
+            Class.forName("org.postgresql.Driver");
+
+            // Connect to the database
+            Connection conn = DriverManager.getConnection(url, user, password);
+
+            Statement stmt = conn.createStatement();
+
+            // Step 1: Create table if it doesn't exist
+            String createTable = "CREATE TABLE IF NOT EXISTS Person (" +
+                    "PID INT PRIMARY KEY, " +
+                    "name VARCHAR(100), " +
+                    "gender CHAR(1), " +
+                    "birth_year INT)";
+            stmt.executeUpdate(createTable);
+
+            // Step 2: Insert sample records
+            stmt.executeUpdate("INSERT INTO Person VALUES (1, 'Alice', 'F', 1995) ON CONFLICT (PID) DO NOTHING");
+            stmt.executeUpdate("INSERT INTO Person VALUES (2, 'Bob', 'M', 1990) ON CONFLICT (PID) DO NOTHING");
+            stmt.executeUpdate("INSERT INTO Person VALUES (3, 'Charlie', 'M', 1985) ON CONFLICT (PID) DO NOTHING");
+
+            // Step 3: Query the table
+            ResultSet rs = stmt.executeQuery("SELECT * FROM Person");
+
+            // Step 4: Use ResultSetMetaData
+            ResultSetMetaData metaData = rs.getMetaData();
+            int columnCount = metaData.getColumnCount();
+
+            System.out.println("Number of columns: " + columnCount);
+            System.out.println("Column Details:");
+
+            for (int i = 1; i <= columnCount; i++) {
+                String colName = metaData.getColumnName(i);
+                String colType = metaData.getColumnTypeName(i);
+                System.out.println("Column " + i + ": " + colName + " (" + colType + ")");
+            }
+
+            // Close resources
+            rs.close();
+            stmt.close();
+            conn.close();
+
+        } catch (ClassNotFoundException e) {
+            System.out.println("PostgreSQL JDBC driver not found.");
+            e.printStackTrace();
+        } catch (SQLException e) {
+            System.out.println("Database error:");
+            e.printStackTrace();
+        }
+    }
+}
+

@@ -1,0 +1,165 @@
+#Q1
+
+import java.util.Hashtable;
+import java.util.Map;
+
+public class EmployeeHashTable {
+    public static void main(String[] args) {
+        // Create a Hashtable to store Employee name and Salary
+        Hashtable<String, Double> employeeSalary = new Hashtable<>();
+
+        // Adding some employee details
+        employeeSalary.put("Alice", 55000.0);
+        employeeSalary.put("Bob", 62000.0);
+        employeeSalary.put("Charlie", 58000.0);
+        employeeSalary.put("Diana", 60000.0);
+
+        // Display the contents of the Hashtable
+        System.out.println("Employee Details (Name -> Salary):");
+        for (Map.Entry<String, Double> entry : employeeSalary.entrySet()) {
+            System.out.println(entry.getKey() + " -> $" + entry.getValue());
+        }
+    }
+}
+
+#Q2
+
+import java.util.Scanner;
+
+class Student {
+    int rollno;
+    String name;
+    double percentage;
+
+    // Default constructor
+    Student() {
+        this.rollno = 0;
+        this.name = "Unknown";
+        this.percentage = 0.0;
+    }
+
+    // Parameterized constructor
+    Student(int rollno, String name, double percentage) {
+        this.rollno = rollno;
+        this.name = name;
+        this.percentage = percentage;
+    }
+
+    // Method to display student details
+    void display() {
+        System.out.println("Roll No: " + this.rollno + ", Name: " + this.name + ", Percentage: " + this.percentage);
+    }
+}
+
+public class StudentDetails {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Student[] students = new Student[5];
+
+        // Accept details for 5 students
+        for (int i = 0; i < 5; i++) {
+            System.out.println("Enter details for student #" + (i + 1));
+            System.out.print("Roll No: ");
+            int rollno = sc.nextInt();
+            sc.nextLine();  // Consume newline
+
+            System.out.print("Name: ");
+            String name = sc.nextLine();
+
+            System.out.print("Percentage: ");
+            double percentage = sc.nextDouble();
+            sc.nextLine();  // Consume newline
+
+            // Create student object using parameterized constructor
+            students[i] = new Student(rollno, name, percentage);
+        }
+
+        System.out.println("\nStudent Details:");
+        for (Student s : students) {
+            s.display();
+        }
+
+        sc.close();
+    }
+}
+
+#Q3
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+
+public class CustomerAccountForm extends JFrame implements ActionListener {
+    // Labels and fields
+    private JLabel lblTitle, lblName, lblBank, lblAccount, lblPan, lblMessage;
+    private JTextField txtName, txtBank, txtAccount, txtPan;
+    private JButton btnSubmit;
+
+    public CustomerAccountForm() {
+        setTitle("Customer account Details");
+        setSize(400, 300);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLayout(new GridLayout(6, 2, 5, 5));  // rows, cols, hgap, vgap
+
+        // Title Label
+        lblTitle = new JLabel("Customer account Details", JLabel.CENTER);
+        lblTitle.setFont(new Font("Arial", Font.BOLD, 18));
+        add(lblTitle);
+        add(new JLabel(""));  // Empty cell for alignment
+
+        // Name
+        lblName = new JLabel("Name of Customer:");
+        txtName = new JTextField();
+        add(lblName);
+        add(txtName);
+
+        // Bank
+        lblBank = new JLabel("Name of Bank:");
+        txtBank = new JTextField();
+        add(lblBank);
+        add(txtBank);
+
+        // Account No
+        lblAccount = new JLabel("Account No.:");
+        txtAccount = new JTextField();
+        add(lblAccount);
+        add(txtAccount);
+
+        // PAN Number
+        lblPan = new JLabel("Pan Number:");
+        txtPan = new JTextField();
+        add(lblPan);
+        add(txtPan);
+
+        // Submit button
+        btnSubmit = new JButton("Submit");
+        btnSubmit.addActionListener(this);
+        add(btnSubmit);
+
+        // Message Label
+        lblMessage = new JLabel("", JLabel.CENTER);
+        lblMessage.setForeground(Color.RED);
+        add(lblMessage);
+
+        setVisible(true);
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        String name = txtName.getText().trim();
+        String bank = txtBank.getText().trim();
+        String account = txtAccount.getText().trim();
+        String pan = txtPan.getText().trim();
+
+        if (name.isEmpty() || bank.isEmpty() || account.isEmpty() || pan.isEmpty()) {
+            lblMessage.setText("⚠ Please fill all the details!");
+        } else {
+            lblMessage.setForeground(Color.GREEN);
+            lblMessage.setText("✔ All details submitted successfully!");
+        }
+    }
+
+    public static void main(String[] args) {
+        new CustomerAccountForm();
+    }
+}

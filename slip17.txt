@@ -1,0 +1,148 @@
+#Q1
+
+import java.util.Scanner;
+
+public class MyNumber2 {
+    // Private data member
+    private int number;
+
+    // Parameterized constructor
+    public MyNumber2(int number) {
+        this.number = number;
+    }
+
+    // Method to check if the number is odd
+    public boolean isOdd() {
+        return number % 2 != 0;
+    }
+
+    // Main method using Scanner for input
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Enter an integer: ");
+        if (scanner.hasNextInt()) {
+            int value = scanner.nextInt();
+            MyNumber2 myNum = new MyNumber2(value);
+
+            if (myNum.isOdd()) {
+                System.out.println(value + " is odd.");
+            } else {
+                System.out.println(value + " is even.");
+            }
+        } else {
+            System.out.println("Invalid input. Please enter a valid integer.");
+        }
+
+        scanner.close();
+    }
+}
+
+#Q2
+class Student {
+    int rollno;
+    String name;
+    static int count = 0;  // Static variable to keep count of objects
+
+    // Default constructor
+    Student() {
+        count++;
+        System.out.println("Default Constructor called. Object count: " + count);
+    }
+
+    // Parameterized constructor
+    Student(int rollno, String name) {
+        this.rollno = rollno;
+        this.name = name;
+        count++;
+        System.out.println("Parameterized Constructor called. Object count: " + count);
+    }
+
+    // Method to display student details
+    void display() {
+        System.out.println("Roll No: " + rollno + ", Name: " + name);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Student s1 = new Student(101, "Alice");
+        s1.display();
+
+        Student s2 = new Student(102, "Bob");
+        s2.display();
+
+        Student s3 = new Student();
+        s3.display();
+    }
+}
+
+#Q3
+#jsp
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Arithmetic Operations</title>
+</head>
+<body>
+    <h2>Enter two numbers:</h2>
+    <form action="Calculate.jsp" method="post">
+        Number 1: <input type="text" name="num1" required><br><br>
+        Number 2: <input type="text" name="num2" required><br><br>
+
+        <input type="radio" name="operation" value="add" checked> Add<br>
+        <input type="radio" name="operation" value="subtract"> Subtract<br><br>
+
+        <input type="submit" value="Calculate">
+    </form>
+</body>
+</html>
+
+<%@ page import="java.lang.Integer" %>
+<%
+    try {
+        // Retrieve parameters from form
+        String num1Str = request.getParameter("num1");
+        String num2Str = request.getParameter("num2");
+        String operation = request.getParameter("operation");
+
+        int num1 = Integer.parseInt(num1Str);
+        int num2 = Integer.parseInt(num2Str);
+        int result = 0;
+
+        String operationName = "";
+
+        if ("add".equals(operation)) {
+            result = num1 + num2;
+            operationName = "Addition";
+        } else if ("subtract".equals(operation)) {
+            result = num1 - num2;
+            operationName = "Subtraction";
+        } else {
+            operationName = "Unknown Operation";
+        }
+%>
+        <html>
+        <head><title>Result</title></head>
+        <body>
+            <h2>Result of <%= operationName %>:</h2>
+            <p><%= num1 %> and <%= num2 %> = <%= result %></p>
+            <a href="index.html">Go Back</a>
+        </body>
+        </html>
+
+<%
+    } catch (NumberFormatException e) {
+%>
+        <html>
+        <head><title>Error</title></head>
+        <body>
+            <h2>Invalid Input!</h2>
+            <p>Please enter valid integers.</p>
+            <a href="index.html">Try Again</a>
+        </body>
+        </html>
+<%
+    }
+%>
+

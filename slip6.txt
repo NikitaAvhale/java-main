@@ -1,0 +1,198 @@
+#Q1
+
+import java.util.Scanner;
+import java.util.Set;
+import java.util.TreeSet;
+
+public class SortedUniqueIntegers {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Set<Integer> numbers = new TreeSet<>();  // TreeSet keeps sorted and no duplicates
+
+        System.out.print("Enter number of integers (n): ");
+        int n = sc.nextInt();
+
+        System.out.println("Enter " + n + " integers:");
+        for (int i = 0; i < n; i++) {
+            int num = sc.nextInt();
+            boolean added = numbers.add(num);
+            if (!added) {
+                System.out.println("Duplicate " + num + " ignored.");
+            }
+        }
+
+        System.out.println("\nSorted unique integers:");
+        for (int num : numbers) {
+            System.out.print(num + " ");
+        }
+        System.out.println();
+
+        // Search for an element using contains() method (predefined method in Collection)
+        System.out.print("\nEnter an integer to search: ");
+        int searchNum = sc.nextInt();
+
+        if (numbers.contains(searchNum)) {
+            System.out.println(searchNum + " is found in the collection.");
+        } else {
+            System.out.println(searchNum + " is NOT found in the collection.");
+        }
+
+        sc.close();
+    }
+}
+
+#Q2
+
+import java.util.Scanner;
+
+class Employee {
+    int id;
+    String name;
+    double salary;
+
+    // Constructor to initialize employee details
+    Employee(int id, String name, double salary) {
+        this.id = id;
+        this.name = name;
+        this.salary = salary;
+    }
+}
+
+public class EmployeeMaxSalary {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of employees: ");
+        int n = sc.nextInt();
+        sc.nextLine();  // Consume newline
+
+        Employee[] employees = new Employee[n];
+
+        // Input employee details
+        for (int i = 0; i < n; i++) {
+            System.out.println("Enter details for employee #" + (i + 1));
+            System.out.print("ID: ");
+            int id = sc.nextInt();
+            sc.nextLine(); // Consume newline
+
+            System.out.print("Name: ");
+            String name = sc.nextLine();
+
+            System.out.print("Salary: ");
+            double salary = sc.nextDouble();
+            sc.nextLine(); // Consume newline
+
+            employees[i] = new Employee(id, name, salary);
+        }
+
+        // Find employee with maximum salary
+        double maxSalary = employees[0].salary;
+        String maxSalaryEmployeeName = employees[0].name;
+
+        for (int i = 1; i < n; i++) {
+            if (employees[i].salary > maxSalary) {
+                maxSalary = employees[i].salary;
+                maxSalaryEmployeeName = employees[i].name;
+            }
+        }
+
+        System.out.println("\nEmployee with the maximum salary:");
+        System.out.println("Name: " + maxSalaryEmployeeName);
+        System.out.println("Salary: " + maxSalary);
+
+        sc.close();
+    }
+}
+
+#Q3
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+
+public class CalculatorGUI extends JFrame implements ActionListener {
+    private JTextField display;
+    private JButton[] numButtons;
+    private JButton add, sub, mul, div, clear;
+    private JPanel panel;
+
+    public CalculatorGUI() {
+        setTitle("Calculator");
+        setSize(300, 400);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLayout(new BorderLayout());
+
+        // Display field
+        display = new JTextField();
+        display.setEditable(false);
+        add(display, BorderLayout.NORTH);
+
+        // Panel for buttons (grid layout 4x4)
+        panel = new JPanel();
+        panel.setLayout(new GridLayout(4, 4, 5, 5));
+
+        // Number buttons
+        numButtons = new JButton[10];
+        for (int i = 0; i < 10; i++) {
+            numButtons[i] = new JButton(String.valueOf(i));
+            numButtons[i].addActionListener(this);
+        }
+
+        // Operator buttons
+        add = new JButton("+");
+        sub = new JButton("-");
+        mul = new JButton("*");
+        div = new JButton("/");
+        clear = new JButton("Clear");
+
+        add.addActionListener(this);
+        sub.addActionListener(this);
+        mul.addActionListener(this);
+        div.addActionListener(this);
+        clear.addActionListener(this);
+
+        // Add buttons in proper order (like the image)
+        panel.add(numButtons[7]);
+        panel.add(numButtons[8]);
+        panel.add(numButtons[9]);
+        panel.add(add);
+
+        panel.add(numButtons[4]);
+        panel.add(numButtons[5]);
+        panel.add(numButtons[6]);
+        panel.add(sub);
+
+        panel.add(numButtons[1]);
+        panel.add(numButtons[2]);
+        panel.add(numButtons[3]);
+        panel.add(mul);
+
+        panel.add(numButtons[0]);
+        panel.add(clear);
+        panel.add(new JLabel("")); // Empty placeholder
+        panel.add(div);
+
+        add(panel, BorderLayout.CENTER);
+
+        setVisible(true);
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        Object src = e.getSource();
+        for (int i = 0; i < 10; i++) {
+            if (src == numButtons[i]) {
+                display.setText(display.getText() + i);
+            }
+        }
+        if (src == add) display.setText(display.getText() + " + ");
+        if (src == sub) display.setText(display.getText() + " - ");
+        if (src == mul) display.setText(display.getText() + " * ");
+        if (src == div) display.setText(display.getText() + " / ");
+        if (src == clear) display.setText("");
+    }
+
+    public static void main(String[] args) {
+        new CalculatorGUI();
+    }
+}

@@ -1,0 +1,137 @@
+import java.util.Scanner;
+
+public class s1q1 {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        // Accept number from user
+        System.out.print("Enter a number: ");
+        int number = scanner.nextInt();
+
+        // Generate multiplication table from 1 to 10
+        System.out.println("Multiplication Table of " + number + ":");
+        for (int i = 1; i <= 10; i++) {
+            System.out.println(number + " x " + i + " = " + (number * i));
+        }
+
+        scanner.close();
+    }
+}
+
+#Q2
+package slips;
+
+import java.util.LinkedList;
+import java.util.Iterator;
+import java.util.ListIterator;
+
+public class q2 {
+    public static void main(String[] args) {
+        // Step 1: Create initial linked list with colors
+        LinkedList<String> colorList = new LinkedList<>();
+        colorList.add("red");
+        colorList.add("blue");
+        colorList.add("yellow");
+        colorList.add("orange");
+
+        // i. Display using Iterator
+        System.out.println("List contents using Iterator:");
+        Iterator<String> it = colorList.iterator();
+        while (it.hasNext()) {
+            System.out.print(it.next() + " ");
+        }
+        System.out.println("\n");
+
+        // ii. Display in reverse using ListIterator
+        System.out.println("List contents in reverse using ListIterator:");
+        ListIterator<String> listIt = colorList.listIterator(colorList.size()); // start at end
+        while (listIt.hasPrevious()) {
+            System.out.print(listIt.previous() + " ");
+        }
+        System.out.println("\n");
+
+        // iii. Insert pink and green between blue and yellow
+        LinkedList<String> newColors = new LinkedList<>();
+        newColors.add("pink");
+        newColors.add("green");
+
+        // Find index of "yellow" and insert before it (i.e., after "blue")
+        int index = colorList.indexOf("yellow");
+        colorList.addAll(index, newColors); // Insert newColors at index
+
+        // Final list after insertion
+        System.out.println("Final list after inserting pink and green between blue and yellow:");
+        for (String color : colorList) {
+            System.out.print(color + " ");
+        }
+    }
+}
+
+#3
+package slips;
+
+import java.sql.*;
+
+public class q3 {
+    public static void main(String[] args) {
+        // Database connection details
+        String url = "jdbc:postgresql://localhost:5432/your_database_name"; // ✅ change this
+        String user = "your_username";                                       // ✅ change this
+        String password = "your_password";                                   // ✅ change this
+
+        try {
+            // Load PostgreSQL JDBC Driver (not always needed in modern JDBC)
+            Class.forName("org.postgresql.Driver");
+
+            // Connect to the database
+            Connection conn = DriverManager.getConnection(url, user, password);
+            Statement stmt = conn.createStatement();
+
+            // Step 1: Create the Person table if it doesn't exist
+            String createTableSQL = """
+                CREATE TABLE IF NOT EXISTS Person (
+                    PID SERIAL PRIMARY KEY,
+                    name VARCHAR(100),
+                    gender VARCHAR(10),
+                    birth_year INT
+                );
+            """;
+            stmt.executeUpdate(createTableSQL);
+
+            // Step 2: Insert sample records
+            String insertSQL = """
+                INSERT INTO Person (name, gender, birth_year) VALUES
+                ('Alice', 'Female', 1995),
+                ('Bob', 'Male', 1990),
+                ('Charlie', 'Male', 1988),
+                ('Diana', 'Female', 1992)
+                ON CONFLICT DO NOTHING;
+            """;
+            stmt.executeUpdate(insertSQL);
+
+            // Step 3: Retrieve and display all records
+            String selectSQL = "SELECT * FROM Person";
+            ResultSet rs = stmt.executeQuery(selectSQL);
+
+            System.out.printf("%-5s %-10s %-10s %-10s%n", "PID", "Name", "Gender", "Birth Year");
+            System.out.println("--------------------------------------------------");
+
+            while (rs.next()) {
+                int pid = rs.getInt("PID");
+                String name = rs.getString("name");
+                String gender = rs.getString("gender");
+                int birthYear = rs.getInt("birth_year");
+
+                System.out.printf("%-5d %-10s %-10s %-10d%n", pid, name, gender, birthYear);
+            }
+
+            // Close resources
+            rs.close();
+            stmt.close();
+            conn.close();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}

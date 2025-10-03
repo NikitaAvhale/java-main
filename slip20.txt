@@ -1,0 +1,156 @@
+#Q1
+#run on ecplics
+package practiceprogram;
+
+import java.util.Arrays;
+import java.util.Scanner;
+
+public class que20 {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int[] numbers = new int[3];
+
+        System.out.println("Enter 3 integers:");
+
+        for (int i = 0; i < 3; i++) {
+            System.out.print("Number " + (i + 1) + ": ");
+            while (!scanner.hasNextInt()) {
+                System.out.println("Invalid input. Please enter an integer.");
+                scanner.next(); // discard invalid input
+                System.out.print("Number " + (i + 1) + ": ");
+            }
+            numbers[i] = scanner.nextInt();
+        }
+
+        // Sort the numbers
+        Arrays.sort(numbers);
+
+        // Display the sorted numbers
+        System.out.println("Sorted numbers:");
+        for (int num : numbers) {
+            System.out.print(num + " ");
+        }
+        System.out.println();
+
+        scanner.close();
+    }
+}
+#Q2
+
+class Employee {
+    int id;
+    String name;
+    String deptname;
+    double salary;
+
+    static int count = 0;  // static count of objects
+
+    // Default constructor
+    public Employee() {
+        this.id = 0;
+        this.name = "";
+        this.deptname = "";
+        this.salary = 0.0;
+        count++;
+    }
+
+    // Parameterized constructor using 'this'
+    public Employee(int id, String name, String deptname, double salary) {
+        this.id = id;
+        this.name = name;
+        this.deptname = deptname;
+        this.salary = salary;
+        count++;
+    }
+
+    // Display method
+    public void display() {
+        System.out.println("Employee Details:");
+        System.out.println("ID: " + this.id);
+        System.out.println("Name: " + this.name);
+        System.out.println("Department: " + this.deptname);
+        System.out.println("Salary: " + this.salary);
+        System.out.println("Total Employees Created: " + count);
+        System.out.println("---------------------------");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Employee e1 = new Employee(101, "Alice", "HR", 50000);
+        e1.display();
+
+        Employee e2 = new Employee(102, "Bob", "Finance", 60000);
+        e2.display();
+
+        Employee e3 = new Employee(103, "Charlie", "IT", 70000);
+        e3.display();
+    }
+}
+
+#Q3
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Arithmetic Operations</title>
+</head>
+<body>
+    <h2>Arithmetic Operations</h2>
+    <form action="Calculate.jsp" method="post">
+        Enter First Number: <input type="text" name="num1" required><br><br>
+        Enter Second Number: <input type="text" name="num2" required><br><br>
+        
+        Select Operation:<br>
+        <input type="radio" name="operation" value="multiply" checked> Multiply<br>
+        <input type="radio" name="operation" value="divide"> Divide<br><br>
+        
+        <input type="submit" value="Calculate">
+    </form>
+</body>
+</html>
+
+<%@ page import="java.text.DecimalFormat" %>
+<%
+    String num1Str = request.getParameter("num1");
+    String num2Str = request.getParameter("num2");
+    String operation = request.getParameter("operation");
+
+    double num1 = 0;
+    double num2 = 0;
+    double result = 0;
+    String message = "";
+
+    try {
+        num1 = Double.parseDouble(num1Str);
+        num2 = Double.parseDouble(num2Str);
+
+        if ("multiply".equals(operation)) {
+            result = num1 * num2;
+            message = "Multiplication Result: " + result;
+        } else if ("divide".equals(operation)) {
+            if (num2 == 0) {
+                message = "Error: Division by zero is not allowed!";
+            } else {
+                result = num1 / num2;
+                DecimalFormat df = new DecimalFormat("#.##");
+                message = "Division Result: " + df.format(result);
+            }
+        } else {
+            message = "Invalid Operation Selected";
+        }
+    } catch (NumberFormatException e) {
+        message = "Please enter valid numbers.";
+    }
+%>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calculation Result</title>
+</head>
+<body>
+    <h2><%= message %></h2>
+    <a href="index.html">Back</a>
+</body>
+</html>

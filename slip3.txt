@@ -1,0 +1,138 @@
+#Q1
+import java.util.Scanner;
+
+public class ArraySumSimple {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Accept the size of the array
+        System.out.print("Enter how many numbers you want to enter: ");
+        int n = sc.nextInt();
+
+        // Create array to store numbers
+        int[] numbers = new int[n];
+        int sum = 0;
+
+        // Accept numbers from user
+        System.out.println("Enter " + n + " numbers:");
+        for (int i = 0; i < n; i++) {
+            numbers[i] = sc.nextInt();
+            sum += numbers[i];  // Add to sum
+        }
+
+        // Display sum
+        System.out.println("Sum of all elements = " + sum);
+
+        sc.close();
+    }
+}
+
+
+#Q2
+
+import java.util.Scanner;
+
+class Account {
+    int accno;
+    String accname;
+    double balance;
+
+    // Constructor
+    public Account(int accno, String accname, double balance) {
+        this.accno = accno;
+        this.accname = accname;
+        this.balance = balance;
+    }
+
+    // Method to display account details
+    public void display() {
+        System.out.printf("Account No: %d | Name: %s | Balance: %.2f\n", accno, accname, balance);
+    }
+
+    // Static method to sort accounts by balance (ascending)
+    public static void sortAccount(Account[] accounts) {
+        int n = accounts.length;
+        for (int i = 0; i < n - 1; i++) {
+            for (int j = 0; j < n - i - 1; j++) {
+                if (accounts[j].balance > accounts[j + 1].balance) {
+                    // Swap
+                    Account temp = accounts[j];
+                    accounts[j] = accounts[j + 1];
+                    accounts[j + 1] = temp;
+                }
+            }
+        }
+    }
+}
+
+public class AccountSort {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Input: Number of accounts
+        System.out.print("Enter number of accounts: ");
+        int n = sc.nextInt();
+
+        Account[] accounts = new Account[n];
+
+        // Input: Account details
+        for (int i = 0; i < n; i++) {
+            System.out.println("\nEnter details for Account " + (i + 1));
+            System.out.print("Account Number: ");
+            int accno = sc.nextInt();
+            sc.nextLine(); // Consume leftover newline
+
+            System.out.print("Account Name: ");
+            String accname = sc.nextLine();
+
+            System.out.print("Balance: ");
+            double balance = sc.nextDouble();
+
+            accounts[i] = new Account(accno, accname, balance);
+        }
+
+        // Sort accounts by balance
+        Account.sortAccount(accounts);
+
+        // Output: Display sorted accounts
+        System.out.println("\nAccounts sorted by balance (ascending):");
+        for (Account acc : accounts) {
+            acc.display();
+        }
+
+        sc.close();
+    }
+}
+
+#Q3
+
+import java.io.*;
+
+public class CopyToUpperFile {
+    public static void main(String[] args) {
+        // Source and destination file paths
+        String sourceFile = "input.txt";       // ✅ Make sure this file exists
+        String destinationFile = "output.txt"; // ✅ Will be created or overwritten
+
+        try {
+            // Create file reader and writer
+            BufferedReader reader = new BufferedReader(new FileReader(sourceFile));
+            BufferedWriter writer = new BufferedWriter(new FileWriter(destinationFile));
+
+            String line;
+
+            // Read each line, convert to uppercase, and write
+            while ((line = reader.readLine()) != null) {
+                writer.write(line.toUpperCase());
+                writer.newLine(); // Add newline
+            }
+
+            // Close files
+            reader.close();
+            writer.close();
+
+            System.out.println("File copied to '" + destinationFile + "' in uppercase.");
+
+        } catch (IOException e) {
+            System.out.println("Error: " + e.getMessage());
+

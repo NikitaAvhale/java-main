@@ -1,0 +1,93 @@
+#Q1
+import java.util.LinkedList;
+import java.util.ListIterator;
+
+public class ReverseFruitList {
+    public static void main(String[] args) {
+        LinkedList<String> fruits = new LinkedList<>();
+
+        // Add fruits to the list
+        fruits.add("Apple");
+        fruits.add("Banana");
+        fruits.add("Guava");
+        fruits.add("Orange");
+
+        System.out.println("Fruits in reverse order:");
+
+        // Get ListIterator starting from the end of the list
+        ListIterator<String> iterator = fruits.listIterator(fruits.size());
+
+        // Iterate backwards
+        while (iterator.hasPrevious()) {
+            System.out.println(iterator.previous());
+        }
+    }
+}
+
+#Q2
+
+// Superclass Employee
+class Employee {
+    String name;
+    double salary;
+
+    // Constructor
+    Employee(String name, double salary) {
+        this.name = name;
+        this.salary = salary;
+    }
+}
+
+// Subclass Developer
+class Developer extends Employee {
+    String projectName;
+
+    // Constructor
+    Developer(String name, double salary, String projectName) {
+        super(name, salary); // call superclass constructor
+        this.projectName = projectName;
+    }
+
+    // Method to display details
+    void display() {
+        System.out.println("Developer Details:");
+        System.out.println("Name: " + name);
+        System.out.println("Salary: " + salary);
+        System.out.println("Project Name: " + projectName);
+    }
+}
+
+// Main class
+public class Main {
+    public static void main(String[] args) {
+        Developer dev = new Developer("John Doe", 75000, "AI Development");
+        dev.display();
+    }
+}
+
+#Q3
+import java.io.IOException;
+import java.io.PrintWriter;
+import javax.servlet.ServletException;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+public class WelcomeServlet extends HttpServlet {
+
+    protected void doGet(HttpServletRequest request, HttpServletResponse response) 
+            throws ServletException, IOException {
+
+        // Set content type
+        response.setContentType("text/html");
+
+        // Get client IP address
+        String clientIP = request.getRemoteAddr();
+
+        // Write response
+        PrintWriter out = response.getWriter();
+        out.println("<html><body>");
+        out.println("<h2>Welcome! Your IP address is: " + clientIP + "</h2>");
+        out.println("</body></html>");
+    }
+}

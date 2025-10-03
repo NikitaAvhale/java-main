@@ -1,0 +1,113 @@
+#Q1
+
+import java.util.Scanner;
+
+public class PrimeNumber {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Accept number from user
+        System.out.print("Enter a number: ");
+        int num = sc.nextInt();
+
+        boolean isPrime = true;
+
+        if (num <= 1) {
+            isPrime = false;
+        } else {
+            for (int i = 2; i < num; i++) {
+                if (num % i == 0) {
+                    isPrime = false;
+                    break;
+                }
+            }
+        }
+
+        // Display result
+        if (isPrime) {
+            System.out.println(num + " is a Prime Number.");
+        } else {
+            System.out.println(num + " is NOT a Prime Number.");
+        }
+
+        sc.close();
+    }
+}
+
+
+#Q3
+
+class InsufficientFundException extends Exception {
+    public InsufficientFundException(String message) {
+        super(message);
+    }
+}
+
+// SavingAccount class
+class SavingAccount {
+    private int acno;
+    private String name;
+    private double balance;
+    private static final double MIN_BALANCE = 500.0;
+
+    // Constructor
+    public SavingAccount(int acno, String name, double balance) throws InsufficientFundException {
+        this.acno = acno;
+        this.name = name;
+        if (balance < MIN_BALANCE) {
+            throw new InsufficientFundException("Initial balance must be at least " + MIN_BALANCE);
+        }
+        this.balance = balance;
+    }
+
+    // Deposit method
+    public void deposit(double amount) {
+        if (amount > 0) {
+            balance += amount;
+            System.out.println("Deposited: " + amount);
+        } else {
+            System.out.println("Invalid deposit amount.");
+        }
+    }
+
+    // Withdraw method
+    public void withdraw(double amount) throws InsufficientFundException {
+        if (amount <= 0) {
+            System.out.println("Invalid withdrawal amount.");
+            return;
+        }
+
+        if (balance - amount < MIN_BALANCE) {
+            throw new InsufficientFundException("Withdrawal denied! Balance cannot go below " + MIN_BALANCE);
+        }
+        balance -= amount;
+        System.out.println("Withdrawn: " + amount);
+    }
+
+    // View balance method
+    public void viewBalance() {
+        System.out.println("Account No: " + acno + ", Name: " + name + ", Balance: " + balance);
+    }
+}
+
+// Main class to test
+public class Main {
+    public static void main(String[] args) {
+        try {
+            // Create account with valid balance
+            SavingAccount account = new SavingAccount(101, "Alice", 1000);
+
+            account.viewBalance();       // View initial balance
+            account.deposit(500);        // Deposit
+            account.viewBalance();       // View balance
+
+            account.withdraw(800);       // Withdraw
+            account.viewBalance();       // View balance
+
+            account.withdraw(300);       // Should throw exception
+
+        } catch (InsufficientFundException e) {
+            System.out.println("Exception: " + e.getMessage());
+        }
+    }
+}

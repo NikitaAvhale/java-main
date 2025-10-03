@@ -1,0 +1,207 @@
+#Q1
+
+import java.util.Scanner;
+
+// User-defined exception class
+class ZeroNumberException extends Exception {
+    public ZeroNumberException(String message) {
+        super(message);
+    }
+}
+
+public class FactorialWithException {
+    // Method to calculate factorial
+    public static long factorial(int n) {
+        long fact = 1;
+        for (int i = 1; i <= n; i++) {
+            fact *= i;
+        }
+        return fact;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter a number: ");
+
+        int num = sc.nextInt();
+
+        try {
+            if (num == 0) {
+                // Throw custom exception if number is zero
+                throw new ZeroNumberException("Number is 0");
+            }
+
+            if (num < 0) {
+                System.out.println("Factorial is not defined for negative numbers.");
+            } else {
+                // Calculate and display factorial
+                long fact = factorial(num);
+                System.out.println("Factorial of " + num + " is " + fact);
+            }
+        } catch (ZeroNumberException e) {
+            System.out.println("Exception caught: " + e.getMessage());
+        }
+
+        sc.close();
+    }
+}
+
+#Q2
+
+
+package Assingnment2;
+
+      class Point {
+
+			protected int x, y;
+
+		   
+		    public Point() {
+		        this.x = 0;
+		        this.y = 0;
+		    }
+
+		   
+		    public Point(int x, int y) {
+		        this.x = x;
+		        this.y = y;
+		    }
+
+		   
+		    public void display() {
+		        System.out.println("Point Coordinates: (x=" + x + ", y=" + y + ")");
+		    }
+		}
+
+		
+		class ColorPoint extends Point {
+		    private String color;
+
+		    
+		    public ColorPoint() {
+		        super();
+		        this.color = "Black";
+		    }
+
+		    
+		    public ColorPoint(int x, int y, String color) {
+		        super(x, y);
+		        this.color = color;
+		    }
+
+		    
+		    @Override
+		    public void display() {
+		        System.out.println("ColorPoint Coordinates: (x=" + x + ", y=" + y + "), Color: " + color);
+		    }
+		}
+
+		
+		class Point3D extends Point {
+		    private int z;
+
+		    
+		    public Point3D() {
+		        super();
+		        this.z = 0;
+		    }
+
+		    
+		    public Point3D(int x, int y, int z) {
+		        super(x, y);
+		        this.z = z;
+		    }
+
+		  
+		    @Override
+		    public void display() {
+		        System.out.println("Point3D Coordinates: (x=" + x + ", y=" + y + ", z=" + z + ")");
+		    }
+		}
+
+		
+		public class A2SAQ1 {
+		    public static void main(String[] args) {
+		        Point p = new Point(2, 3);
+		        ColorPoint cp = new ColorPoint(5, 6, "Red");
+		        Point3D p3d = new Point3D(1, 4, 7);
+
+		        p.display();
+		        cp.display();
+		        p3d.display();
+		    }
+		}
+#Q3
+
+import java.sql.*;
+import java.util.Scanner;
+
+public class EmployeeInsert {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Update these as per your database
+        String url = "jdbc:mysql://localhost:3306/your_database";  // Replace with your DB URL
+        String user = "your_username";                             // Your DB username
+        String password = "your_password";                         // Your DB password
+
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+
+        try {
+            // Load JDBC driver (MySQL example)
+            Class.forName("com.mysql.cj.jdbc.Driver");
+
+            // Establish connection
+            conn = DriverManager.getConnection(url, user, password);
+
+            // Prepare SQL insert statement
+            String sql = "INSERT INTO Employee (ID, name, salary) VALUES (?, ?, ?)";
+            pstmt = conn.prepareStatement(sql);
+
+            System.out.print("Enter number of employees to insert: ");
+            int n = sc.nextInt();
+
+            for (int i = 0; i < n; i++) {
+                System.out.println("\nEnter details for employee " + (i + 1));
+
+                System.out.print("ID: ");
+                int id = sc.nextInt();
+                sc.nextLine(); // Consume leftover newline
+
+                System.out.print("Name: ");
+                String name = sc.nextLine();
+
+                System.out.print("Salary: ");
+                double salary = sc.nextDouble();
+
+                // Set parameters
+                pstmt.setInt(1, id);
+                pstmt.setString(2, name);
+                pstmt.setDouble(3, salary);
+
+                // Execute insert
+                int rowsInserted = pstmt.executeUpdate();
+                if (rowsInserted > 0) {
+                    System.out.println("Employee inserted successfully.");
+                } else {
+                    System.out.println("Failed to insert employee.");
+                }
+            }
+        } catch (ClassNotFoundException e) {
+            System.out.println("JDBC Driver not found. " + e.getMessage());
+        } catch (SQLException e) {
+            System.out.println("SQL Error: " + e.getMessage());
+        } finally {
+            // Close resources
+            try {
+                if (pstmt != null) pstmt.close();
+                if (conn != null) conn.close();
+                sc.close();
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e.getMessage());
+            }
+        }
+    }
+}
+

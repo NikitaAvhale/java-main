@@ -1,0 +1,165 @@
+#Q1
+import java.util.Scanner;
+
+public class MyNumber1{
+    // Private data member
+    private int number;
+
+    // Parameterized constructor
+    public MyNumber1(int number) {
+        this.number = number;
+    }
+
+    // Method to check if the number is even
+    public boolean isEven() {
+        return number % 2 == 0;
+    }
+
+    // Main method using Scanner for input
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Enter an integer: ");
+        if (scanner.hasNextInt()) {
+            int input = scanner.nextInt();
+            MyNumber1 myNum = new MyNumber1(input);
+
+            if (myNum.isEven()) {
+                System.out.println(input + " is even.");
+            } else {
+                System.out.println(input + " is odd.");
+            }
+        } else {
+            System.out.println("Invalid input. Please enter a valid integer.");
+        }
+
+        scanner.close();
+    }
+}
+#Q2
+
+// Superclass Employee
+class Employee {
+    String name;
+    double salary;
+
+    // Constructor
+    Employee(String name, double salary) {
+        this.name = name;
+        this.salary = salary;
+    }
+}
+
+// Subclass Programmer
+class Programmer extends Employee {
+    String progLanguage;
+
+    // Constructor
+    Programmer(String name, double salary, String progLanguage) {
+        super(name, salary);  // Call superclass constructor
+        this.progLanguage = progLanguage;
+    }
+
+    // Method to display programmer details
+    void display() {
+        System.out.println("Programmer Details:");
+        System.out.println("Name: " + name);
+        System.out.println("Salary: " + salary);
+        System.out.println("Programming Language: " + progLanguage);
+    }
+}
+
+// Main class
+public class Main {
+    public static void main(String[] args) {
+        Programmer p = new Programmer("Alice", 90000, "Java");
+        p.display();
+    }
+}
+
+#Q3
+
+#sql
+CREATE TABLE IF NOT EXISTS Course (
+    code VARCHAR(10) PRIMARY KEY,
+    name VARCHAR(50),
+    department VARCHAR(50),
+    number_of_students INT
+);
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.Statement;
+import java.sql.SQLException;
+
+public class CourseJDBC {
+    public static void main(String[] args) {
+        // PostgreSQL connection details
+        String url = "jdbc:postgresql://localhost:5432/your_database";  // change database name
+        String user = "your_username";                                // change username
+        String password = "your_password";                            // change password
+
+        Connection conn = null;
+
+        try {
+            // Establish connection
+            conn = DriverManager.getConnection(url, user, password);
+            System.out.println("Connected to the database!");
+
+            // Create Course table if not exists
+            String createTableSQL = "CREATE TABLE IF NOT EXISTS Course ("
+                    + "code VARCHAR(10) PRIMARY KEY,"
+                    + "name VARCHAR(50),"
+                    + "department VARCHAR(50),"
+                    + "number_of_students INT"
+                    + ")";
+            Statement stmt = conn.createStatement();
+            stmt.execute(createTableSQL);
+            System.out.println("Course table created or already exists.");
+
+            // Insert sample values (optional: comment out if already inserted)
+            String insertSQL = "INSERT INTO Course (code, name, department, number_of_students) VALUES (?, ?, ?, ?) "
+                             + "ON CONFLICT (code) DO NOTHING";  // to avoid duplicate insert
+            PreparedStatement pstmtInsert = conn.prepareStatement(insertSQL);
+
+            pstmtInsert.setString(1, "C101");
+            pstmtInsert.setString(2, "BCA Science");
+            pstmtInsert.setString(3, "Computer Science");
+            pstmtInsert.setInt(4, 500);
+            pstmtInsert.executeUpdate();
+
+            pstmtInsert.setString(1, "C102");
+            pstmtInsert.setString(2, "BBA Commerce");
+            pstmtInsert.setString(3, "Business");
+            pstmtInsert.setInt(4, 300);
+            pstmtInsert.executeUpdate();
+
+            System.out.println("Sample data inserted.");
+
+            // Update number_of_students to 1000 for BCA Science
+            String updateSQL = "UPDATE Course SET number_of_students = 1000 WHERE name = ?";
+            PreparedStatement pstmtUpdate = conn.prepareStatement(updateSQL);
+            pstmtUpdate.setString(1, "BCA Science");
+
+            int rowsUpdated = pstmtUpdate.executeUpdate();
+
+            if (rowsUpdated > 0) {
+                System.out.println("Updated number_of_students for BCA Science to 1000.");
+            } else {
+                System.out.println("Course named 'BCA Science' not found.");
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            try {
+                if (conn != null)
+                    conn.close();
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+}
+

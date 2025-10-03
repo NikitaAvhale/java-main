@@ -1,0 +1,110 @@
+#Q1
+#first to connected to jdbc
+package oracle;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+
+
+public class Oracle {
+
+	public static void main(String[] args) throws ClassNotFoundException, SQLException {
+		Class.forName("oracle.jdbc.driver.OracleDriver");
+		Connection con=DriverManager.getConnection("jdbc:oracle:thin:@//localhost:1521/orclpdb","user_name","password"); 
+System.out.println("COnnection created");
+con.close();
+	}
+
+}
+#Q2
+// Interface Operation
+interface Operation {
+    double PI = 3.142;  // Constant PI
+
+    double area();
+    double volume();
+}
+
+// Cylinder class implementing Operation
+class Cylinder implements Operation {
+    double radius;
+    double height;
+
+    // Constructor
+    Cylinder(double radius, double height) {
+        this.radius = radius;
+        this.height = height;
+    }
+
+    // Surface Area = 2πr(h + r)
+    public double area() {
+        return 2 * PI * radius * (height + radius);
+    }
+
+    // Volume = πr²h
+    public double volume() {
+        return PI * radius * radius * height;
+    }
+}
+
+// Main class
+public class Main {
+    public static void main(String[] args) {
+        Cylinder cylinder = new Cylinder(5, 10);  // radius=5, height=10
+
+        System.out.println("Surface Area: " + cylinder.area());
+        System.out.println("Volume: " + cylinder.volume());
+    }
+}
+
+#Q3
+
+// User-defined exception class
+class RollNoNotWithinRangeException extends Exception {
+    public RollNoNotWithinRangeException(String message) {
+        super(message);
+    }
+}
+
+// Student class
+class Student {
+    int rollNo;
+    String name;
+    int age;
+    String course;
+
+    // Parameterized constructor
+    public Student(int rollNo, String name, int age, String course) throws RollNoNotWithinRangeException {
+        if (rollNo < 13001 || rollNo > 13080) {
+            throw new RollNoNotWithinRangeException("Rollno is Not Within The Range (13001 to 13080)");
+        }
+        this.rollNo = rollNo;
+        this.name = name;
+        this.age = age;
+        this.course = course;
+    }
+
+    // Method to display student details
+    public void display() {
+        System.out.println("Student Details:");
+        System.out.println("Roll No: " + rollNo);
+        System.out.println("Name: " + name);
+        System.out.println("Age: " + age);
+        System.out.println("Course: " + course);
+    }
+}
+
+// Main class to test Student
+public class Main {
+    public static void main(String[] args) {
+        try {
+            Student s1 = new Student(13010, "Alice", 20, "Computer Science");
+            s1.display();
+
+            Student s2 = new Student(13090, "Bob", 22, "Electronics");
+            s2.display();
+        } catch (RollNoNotWithinRangeException e) {
+            System.out.println("Exception: " + e.getMessage());
+        }
+    }
+}

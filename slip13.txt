@@ -1,0 +1,120 @@
+#Q1
+import java.util.LinkedList;
+import java.util.Iterator;
+
+public class FruitList {
+    public static void main(String[] args) {
+        // Create LinkedList of fruits
+        LinkedList<String> fruits = new LinkedList<>();
+
+        // Add fruit names
+        fruits.add("Apple");
+        fruits.add("Banana");
+        fruits.add("Guava");
+        fruits.add("Orange");
+
+        // Display using Iterator
+        System.out.println("Fruits in the list:");
+        Iterator<String> it = fruits.iterator();
+        while (it.hasNext()) {
+            System.out.println(it.next());
+        }
+    }
+}
+
+#Q2
+
+// Interface Operation
+interface Operation {
+    double PI = 3.142;  // Constant PI
+
+    double area();
+    double volume();
+}
+
+// Circle class implementing Operation
+class Circle implements Operation {
+    double radius;
+
+    // Constructor
+    Circle(double radius) {
+        this.radius = radius;
+    }
+
+    // Area of circle: PI * r^2
+    public double area() {
+        return PI * radius * radius;
+    }
+
+    // Volume of sphere: (4/3) * PI * r^3
+    public double volume() {
+        return (4.0 / 3.0) * PI * radius * radius * radius;
+    }
+}
+
+// Main class
+public class Main {
+    public static void main(String[] args) {
+        Circle c = new Circle(5);  // Create Circle with radius 5
+
+        System.out.println("Area: " + c.area());
+        System.out.println("Volume: " + c.volume());
+    }
+}
+
+#Q3
+
+// User-defined exception class
+class AgeNotWithinRangeException extends Exception {
+    public AgeNotWithinRangeException(String message) {
+        super(message);
+    }
+}
+
+// Student class
+class Student {
+    int rollNo;
+    String name;
+    int age;
+    String course;
+
+    // Parameterized constructor
+    public Student(int rollNo, String name, int age, String course) throws AgeNotWithinRangeException {
+        if (age < 15 || age > 21) {
+            throw new AgeNotWithinRangeException("Age Not Within The Range (15 to 21)");
+        }
+
+        this.rollNo = rollNo;
+        this.name = name;
+        this.age = age;
+        this.course = course;
+    }
+
+    // Method to display student details
+    public void display() {
+        System.out.println("Student Details:");
+        System.out.println("Roll No: " + rollNo);
+        System.out.println("Name: " + name);
+        System.out.println("Age: " + age);
+        System.out.println("Course: " + course);
+    }
+}
+
+// Main class
+public class Main {
+    public static void main(String[] args) {
+        try {
+            // Create student object with valid age
+            Student s1 = new Student(101, "Alice", 18, "Computer Science");
+            s1.display();
+
+            // Create student object with invalid age to trigger exception
+            Student s2 = new Student(102, "Bob", 23, "Electronics");
+            s2.display();
+
+        } catch (AgeNotWithinRangeException e) {
+            System.out.println("Exception: " + e.getMessage());
+        }
+    }
+}
+
